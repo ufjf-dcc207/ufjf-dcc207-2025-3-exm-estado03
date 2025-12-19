@@ -26,6 +26,13 @@ export default function Pacote({ pacote, onExcluir }: PacoteProps) {
             <dd>{pacote.profundidade}</dd>
             <dt>Altura (cm)</dt>
             <dd>{pacote.altura}</dd>
+            <dt>Cubagem (m³)</dt>
+            <dd>{
+                400 *
+                pacote.largura/100 *
+                pacote.profundidade/100 *
+                pacote.altura/100
+            }</dd>
             <dt>Peso (Kg)</dt>
             <dd>{pacote.peso}</dd>
         </div>)

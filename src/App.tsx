@@ -15,7 +15,7 @@ const data: Array<PacoteType> = [
     largura: 30,
     profundidade: 40,
     altura: 20,
-    peso: 20
+    peso: 5
   },
 
 ];
