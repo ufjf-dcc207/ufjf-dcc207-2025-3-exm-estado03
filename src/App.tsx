@@ -9,7 +9,7 @@ const data: Array<PacoteType> = [
     largura: 10,
     profundidade: 20,
     altura: 30,
-    peso: 5
+    peso: 6
   },
   {
     id: 'b303bc37-46ca-45a8-9a24-9c046731b849',
