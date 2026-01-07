@@ -1,4 +1,6 @@
+import type { ActionDispatch } from "react";
 import "./Pacote.css"
+import type { PacoteActionType } from "./PacoteReducer";
 
 export type PacoteType = {
     id: string;
@@ -10,15 +12,18 @@ export type PacoteType = {
 
 export type PacoteProps = {
     pacote: PacoteType;
-    onExcluir: () => void;
+    dispacher: ActionDispatch<[PacoteActionType]>;
 }
-export default function Pacote({ pacote, onExcluir }: PacoteProps) {
+export default function Pacote({ pacote, dispacher }: PacoteProps) {
 
     return (
         <div className="pacote">
             <dt>{pacote.id}</dt>
             <dd>
-                <button onClick={onExcluir}>🗑</button>
+                <button onClick={()=>{dispacher({type: "exclui", id: pacote.id})}}>🗑</button>
+                <button onClick={()=>{dispacher({type: "edita", id: pacote.id, novoPacote: {
+                ...pacote, altura: 0, largura:0, profundidade:0
+                }})}}>Zera</button>
             </dd>
             <dt>Largura (cm)</dt>
             <dd>{pacote.largura}</dd>

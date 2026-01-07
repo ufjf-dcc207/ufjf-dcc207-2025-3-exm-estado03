@@ -28,7 +28,7 @@ export default function ListaDePacotes({ pacotes, dispacher }: ListaDePacotesPro
                     <Pacote
                         key={pacote.id}
                         pacote={pacote}
-                        onExcluir={() => { dispacher({ type: "exclui", id: pacote.id }) }}
+                        dispacher = {dispacher}
                     />
                 )}
         </dl>
