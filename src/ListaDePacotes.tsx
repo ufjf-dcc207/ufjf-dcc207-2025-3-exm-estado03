@@ -1,15 +1,16 @@
-import { useState } from "react";
+import { useState, type ActionDispatch } from "react";
 import "./ListaDePacotes.css"
 import type { PacoteType } from "./Pacote"
 import Pacote from "./Pacote";
+import type { PacoteActionType } from "./PacoteReducer";
 type ListaDePacotesProps = {
     pacotes: Array<PacoteType>;
-    excluirPacote: (id: string) => void;
+    dispacher: ActionDispatch<[PacoteActionType]>;
 }
 type PacoteCampos = "peso" | "largura" | "altura" | "profundidade";
-export default function ListaDePacotes({ pacotes, excluirPacote }: ListaDePacotesProps) {
+export default function ListaDePacotes({ pacotes, dispacher }: ListaDePacotesProps) {
     const [ordenacao, setOrdenacao] = useState<PacoteCampos>('peso');
-    function mudaOrdenacao (event:React.ChangeEvent<HTMLSelectElement>){
+    function mudaOrdenacao(event: React.ChangeEvent<HTMLSelectElement>) {
         setOrdenacao(event.target.value as PacoteCampos);
     }
     return <div>
@@ -27,7 +28,7 @@ export default function ListaDePacotes({ pacotes, excluirPacote }: ListaDePacote
                     <Pacote
                         key={pacote.id}
                         pacote={pacote}
-                        onExcluir={() => { excluirPacote(pacote.id) }}
+                        onExcluir={() => { dispacher({ type: "exclui", id: pacote.id }) }}
                     />
                 )}
         </dl>

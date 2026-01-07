@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useReducer } from 'react';
 import './App.css'
 import { type PacoteType } from './Pacote'
 import ListaDePacotes from './ListaDePacotes';
+import { pacoteReducer } from './PacoteReducer';
 
 const data: Array<PacoteType> = [
   {
@@ -23,12 +24,10 @@ const data: Array<PacoteType> = [
 
 
 function App() {
-  const [pacotes, setPacotes] = useState(data);
-  function excluiPacote(id: string) {
-    setPacotes(pacotes.filter(pacote => pacote.id !== id));
-  }
+  const [pacotes, dispacher] = useReducer(pacoteReducer, data);
+
   return (
-    <ListaDePacotes pacotes={pacotes} excluirPacote={excluiPacote} />
+    <ListaDePacotes pacotes={pacotes} dispacher={dispacher} />
   )
 }
 
