@@ -1,6 +1,6 @@
-import type { ActionDispatch } from "react";
+import { useContext } from "react";
 import "./Pacote.css"
-import type { PacoteActionType } from "./PacoteReducer";
+import { PacoteDispatchContext } from "./PacoteContext";
 
 export type PacoteType = {
     id: string;
@@ -12,10 +12,9 @@ export type PacoteType = {
 
 export type PacoteProps = {
     pacote: PacoteType;
-    dispacher: ActionDispatch<[PacoteActionType]>;
 }
-export default function Pacote({ pacote, dispacher }: PacoteProps) {
-
+export default function Pacote({ pacote }: PacoteProps) {
+    const dispacher = useContext(PacoteDispatchContext)!;
     return (
         <div className="pacote">
             <dt>{pacote.id}</dt>

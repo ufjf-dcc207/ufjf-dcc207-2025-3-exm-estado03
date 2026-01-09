@@ -1,14 +1,12 @@
-import { useState, type ActionDispatch } from "react";
+import { useState } from "react";
 import "./ListaDePacotes.css"
 import type { PacoteType } from "./Pacote"
 import Pacote from "./Pacote";
-import type { PacoteActionType } from "./PacoteReducer";
 type ListaDePacotesProps = {
     pacotes: Array<PacoteType>;
-    dispacher: ActionDispatch<[PacoteActionType]>;
 }
 type PacoteCampos = "peso" | "largura" | "altura" | "profundidade";
-export default function ListaDePacotes({ pacotes, dispacher }: ListaDePacotesProps) {
+export default function ListaDePacotes({ pacotes }: ListaDePacotesProps) {
     const [ordenacao, setOrdenacao] = useState<PacoteCampos>('peso');
     function mudaOrdenacao(event: React.ChangeEvent<HTMLSelectElement>) {
         setOrdenacao(event.target.value as PacoteCampos);
@@ -28,7 +26,6 @@ export default function ListaDePacotes({ pacotes, dispacher }: ListaDePacotesPro
                     <Pacote
                         key={pacote.id}
                         pacote={pacote}
-                        dispacher = {dispacher}
                     />
                 )}
         </dl>
