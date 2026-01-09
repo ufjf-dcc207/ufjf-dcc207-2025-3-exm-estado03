@@ -3,7 +3,7 @@ import './App.css'
 import { type PacoteType } from './Pacote'
 import ListaDePacotes from './ListaDePacotes';
 import { pacoteReducer } from './PacoteReducer';
-import { PacoteDispatchContext } from './PacoteContext';
+import { PacoteDispatchContext, PacotesContext } from './PacoteContext';
 
 const data: Array<PacoteType> = [
   {
@@ -28,9 +28,11 @@ function App() {
   const [pacotes, dispacher] = useReducer(pacoteReducer, data);
 
   return (
-    <PacoteDispatchContext value={dispacher}>
-      <ListaDePacotes pacotes={pacotes} />
-    </PacoteDispatchContext>
+    <PacotesContext value={pacotes}>
+      <PacoteDispatchContext value={dispacher}>
+        <ListaDePacotes />
+      </PacoteDispatchContext>
+    </PacotesContext>
   )
 }
 

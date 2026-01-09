@@ -1,16 +1,15 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import "./ListaDePacotes.css"
-import type { PacoteType } from "./Pacote"
 import Pacote from "./Pacote";
-type ListaDePacotesProps = {
-    pacotes: Array<PacoteType>;
-}
+import { PacotesContext } from "./PacoteContext";
+
 type PacoteCampos = "peso" | "largura" | "altura" | "profundidade";
-export default function ListaDePacotes({ pacotes }: ListaDePacotesProps) {
+export default function ListaDePacotes() {
     const [ordenacao, setOrdenacao] = useState<PacoteCampos>('peso');
     function mudaOrdenacao(event: React.ChangeEvent<HTMLSelectElement>) {
         setOrdenacao(event.target.value as PacoteCampos);
     }
+    const pacotes = useContext(PacotesContext)!;
     return <div>
         <select onChange={mudaOrdenacao} >
             <option value="peso">Peso</option>
